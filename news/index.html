@@ -102,12 +102,16 @@
 <li>
 <code>dir</code> is created if it doesn’t exist.</li>
 <li>Colours which R understands but CSS doesn’t (e.g., <code>"grey40"</code>) are no longer drawn as black.</li>
+<li>Factor <code>icon</code>s (e.g., from a factor column) now work.</li>
+<li>
+<code>markerSize</code> must be a positive number and <code>outlineWidth</code> a non-negative one, with informative errors otherwise, rather than drawing broken markers or failing cryptically.</li>
 </ul></li>
 <li>
 <p><code><a href="../reference/addIconLegend.html">addIconLegend()</a></code>:</p>
 <ul><li>Icons and labels are now spaced correctly.</li>
 <li>Legends for <code><a href="../reference/icon-scales.html">iconBin()</a></code> scales without a <code>domain</code> now always match the map.</li>
 <li>The missing value item is now grey, as in <a href="https://rstudio.github.io/leaflet/" class="external-link">leaflet</a>, when <code>colors</code> is a single colour.</li>
+<li>Factor <code>icons</code>, <code>labels</code> and <code>colors</code> are now used by their labels rather than their integer codes.</li>
 </ul></li>
 <li>
 <p>Icon scales:</p>

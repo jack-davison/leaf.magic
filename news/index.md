@@ -127,6 +127,10 @@
   - `dir` is created if it doesn’t exist.
   - Colours which R understands but CSS doesn’t (e.g., `"grey40"`) are
     no longer drawn as black.
+  - Factor `icon`s (e.g., from a factor column) now work.
+  - `markerSize` must be a positive number and `outlineWidth` a
+    non-negative one, with informative errors otherwise, rather than
+    drawing broken markers or failing cryptically.
 
 - [`addIconLegend()`](https://jack-davison.github.io/leaf.magic/reference/addIconLegend.md):
 
@@ -137,6 +141,8 @@
   - The missing value item is now grey, as in
     [leaflet](https://rstudio.github.io/leaflet/), when `colors` is a
     single colour.
+  - Factor `icons`, `labels` and `colors` are now used by their labels
+    rather than their integer codes.
 
 - Icon scales:
 
