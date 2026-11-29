@@ -237,6 +237,11 @@ addIconLegend <- function(
     }
   }
 
+  # rep_len() would turn factors into their integer codes
+  icons <- unfactor(icons)
+  labels <- unfactor(labels)
+  colors <- unfactor(colors)
+
   # format title
   html_title <- ""
   if (!is.null(title)) {

@@ -45,11 +45,14 @@
   * Cached markers are now invalidated when `{leaf.magic}` is upgraded, work with any icon name, and are shared between equivalent colours (e.g., `"red"` and `"#FF0000"`).
   * `dir` is created if it doesn't exist.
   * Colours which R understands but CSS doesn't (e.g., `"grey40"`) are no longer drawn as black.
+  * Factor `icon`s (e.g., from a factor column) now work.
+  * `markerSize` must be a positive number and `outlineWidth` a non-negative one, with informative errors otherwise, rather than drawing broken markers or failing cryptically.
 
 * `addIconLegend()`:
   * Icons and labels are now spaced correctly.
   * Legends for `iconBin()` scales without a `domain` now always match the map.
   * The missing value item is now grey, as in `{leaflet}`, when `colors` is a single colour.
+  * Factor `icons`, `labels` and `colors` are now used by their labels rather than their integer codes.
 
 * Icon scales:
   * `iconBin()` and `iconQuantile()` no longer assign icons to the wrong bins when `domain` is unsorted or a bin is empty.

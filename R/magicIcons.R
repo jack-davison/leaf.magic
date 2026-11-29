@@ -178,9 +178,10 @@ magicIcons <- function(
   if (is.null(outlineWidth)) {
     outlineWidth <- NA_real_
   }
-  if (!is.numeric(outlineWidth) && !all(is.na(outlineWidth))) {
-    rlang::abort("`outlineWidth` must be a number of pixels.")
-  }
+  check_pixels(markerSize, "markerSize")
+  check_pixels(outlineWidth, "outlineWidth", allow_zero = TRUE, allow_na = TRUE)
+  # icon libraries need icon names as strings, e.g., from a factor column
+  icon <- unfactor(icon)
 
   check_lengths(
     icon = icon,
@@ -765,6 +766,42 @@ check_lengths <- function(..., call = rlang::caller_env()) {
     )
   }
   invisible(n)
+}
+
+#' Convert a factor to a character vector, leaving anything else as is
+#' @noRd
+unfactor <- function(x) {
+  if (is.factor(x)) as.character(x) else x
+}
+
+#' Check a vector of sizes in pixels
+#'
+#' Sizes must be finite and positive (or, with `allow_zero`, zero or more).
+#' With `allow_na`, missing values are allowed, and mean "use the default".
+#' @noRd
+check_pixels <- function(
+  x,
+  arg,
+  allow_zero = FALSE,
+  allow_na = FALSE,
+  call = rlang::caller_env()
+) {
+  vals <- if (allow_na) x[!is.na(x)] else x
+  ok <- (is.numeric(x) || (allow_na && all(is.na(x)))) &&
+    all(is.finite(vals)) &&
+    all(if (allow_zero) vals >= 0 else vals > 0)
+  if (!ok) {
+    rlang::abort(
+      paste0(
+        "`",
+        arg,
+        "` must be ",
+        if (allow_zero) "a non-negative" else "a positive",
+        " number of pixels."
+      ),
+      call = call
+    )
+  }
 }
 
 #' Darken a colour slightly for icon border

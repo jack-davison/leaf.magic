@@ -144,6 +144,27 @@ test_that("addIconLegend uses non-breaking spaces and checks lengths", {
   )
 })
 
+test_that("addIconLegend uses factors by their labels", {
+  skip_if_not_installed("fontawesome")
+  legend_html <- function(...) {
+    addIconLegend(leaflet::leaflet(), ...)$x$calls[[1]]$args[[1]]
+  }
+  # levels are in a different order to the values, so integer codes would
+  # pick the wrong icons/colours
+  expect_equal(
+    legend_html(
+      icons = factor(c("house", "car"), levels = c("car", "house")),
+      labels = factor(c("House", "Car"), levels = c("Car", "House")),
+      colors = factor(c("red", "blue"), levels = c("blue", "red"))
+    ),
+    legend_html(
+      icons = c("house", "car"),
+      labels = c("House", "Car"),
+      colors = c("red", "blue")
+    )
+  )
+})
+
 test_that("addIconAttribution doesn't request any tiles", {
   map <- addIconAttribution(leaflet::leaflet(), group = "g")
   call <- map$x$calls[[1]]
@@ -448,6 +469,39 @@ test_that("outlineColor and outlineWidth style the marker outline", {
   )
 
   expect_error(magicIcons("car", outlineWidth = "thick"), "number of pixels")
+  expect_error(magicIcons("car", outlineWidth = -1), "non-negative number")
+  expect_error(magicIcons("car", outlineWidth = Inf), "non-negative number")
+  expect_no_error(magicIcons("car", outlineWidth = 0))
+  expect_no_error(magicIcons(c("car", "city"), outlineWidth = c(NA, 3)))
+})
+
+test_that("markerSize must be a positive number of pixels", {
+  skip_if_not_installed("fontawesome")
+  for (bad in list(-5, 0, NA, "big", Inf, c(30, NA))) {
+    expect_error(
+      magicIcons(c("car", "city"), markerSize = bad),
+      "`markerSize` must be a positive number of pixels"
+    )
+  }
+  # checked once formulas are resolved, too
+  expect_error(
+    leaflet::addMarkers(
+      leaflet::leaflet(data.frame(lng = 0, lat = 0, size = -1)),
+      lng = ~lng,
+      lat = ~lat,
+      icon = magicIcons("car", markerSize = ~size)
+    ),
+    "`markerSize` must be a positive number of pixels"
+  )
+})
+
+test_that("factor icons are used by name", {
+  skip_if_not_installed("fontawesome")
+  icon <- factor(c("city", "car"), levels = c("car", "city"))
+  expect_equal(
+    magicIcons(icon, shadow = FALSE),
+    magicIcons(c("city", "car"), shadow = FALSE)
+  )
 })
 
 test_that("library = 'svg' uses raw SVG markup as the icon", {
